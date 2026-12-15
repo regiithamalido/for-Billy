@@ -782,7 +782,7 @@
       line-height: 1.5;
     }
 
-    /* Modals (visibility-based so YouTube audio keeps playing when closed) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -959,20 +959,16 @@
 </head>
 <body>
 
-  <!-- Pink Pastel Lace Borders -->
   <div class="lace-border lace-top"></div>
   <div class="lace-border lace-bottom"></div>
 
-  <!-- Confetti & Falling Hearts Canvas -->
   <canvas id="fxCanvas"></canvas>
 
-  <!-- Top Controls -->
   <div class="top-bar">
     <button id="logoutBtn" type="button" class="pill-btn hidden" onclick="logoutCard()">Log Out 🔒</button>
     <button id="musicBtn" type="button" class="pill-btn" onclick="openMusicModal()">🎵 Music</button>
   </div>
 
-  <!-- Main Single-Screen Viewport -->
   <main class="app-container">
 
     <!-- SCREEN 1: PASSCODE LOCK -->
@@ -1142,7 +1138,6 @@
   <audio id="localAudioPlayer" loop playsinline></audio>
 
   <script>
-    /* ================= STATE & SESSION PERSISTENCE ================= */
     const PASSCODE = "060626";
     let enteredCode = "";
     let currentScreen = 1;
@@ -1198,7 +1193,6 @@
       } catch (e) {}
     }
 
-    /* ================= PASSCODE LOGIC (CLICK + KEYBOARD) ================= */
     function updateHeartDots() {
       const dots = document.querySelectorAll("#heartDots .heart-dot");
       dots.forEach((dot, idx) => {
@@ -1263,7 +1257,6 @@
       goToScreen(1);
     }
 
-    /* ================= NAVIGATION ================= */
     function goToScreen(num, skipSave = false) {
       currentScreen = num;
       document.querySelectorAll(".screen").forEach((el, idx) => {
@@ -1308,7 +1301,6 @@
       }
     }
 
-    /* ================= GIFT BOX ================= */
     function openGiftBox() {
       const stage = document.getElementById("giftStage");
       const note = document.getElementById("giftNote");
@@ -1322,7 +1314,6 @@
       }
     }
 
-    /* ================= 4 POLAROIDS ================= */
     function makeDefaultArt(index) {
       const colors = ["#f8d5e0", "#f3c1d1", "#fadce4", "#ecc0cf"];
       const icons = ["🩷", "🎀", "✨", "🫶"];
@@ -1359,10 +1350,10 @@
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function triggerPhotoUpload(idx) {
@@ -1426,7 +1417,6 @@
       document.getElementById("polaroidModal").classList.remove("open");
     }
 
-    /* ================= 3-TIER CAKE & BLOW CANDLES ================= */
     let micStream = null;
     let micAudioCtx = null;
     let micAnimId = null;
@@ -1521,9 +1511,8 @@
       }
     }
 
-    /* ================= MUSIC CONTROLLER (BUILT-IN + LOCAL + YOUTUBE) ================= */
     const localAudio = document.getElementById("localAudioPlayer");
-    let activeAudioMode = "none"; // "melody" | "local" | "youtube" | "none"
+    let activeAudioMode = "none";
     let ytPlayer = null;
     let ytReady = false;
     let pendingYtId = null;
@@ -1744,7 +1733,6 @@
       updateMusicStatus("🔇 Musik dihentikan dan dihapus.");
     }
 
-    /* ================= CONFETTI & FALLING HEARTS/STARS ================= */
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
