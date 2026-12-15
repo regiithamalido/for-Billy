@@ -1143,7 +1143,7 @@
 
   <script>
     /* ================= STATE & SESSION PERSISTENCE ================= */
-    const PASSCODE = "060606";
+    const PASSCODE = "060626";
     let enteredCode = "";
     let currentScreen = 1;
     let giftOpened = false;
@@ -1359,10 +1359,10 @@
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     function triggerPhotoUpload(idx) {
@@ -1528,7 +1528,6 @@
     let ytReady = false;
     let pendingYtId = null;
 
-    // Built-in gentle music-box loop using Web Audio API
     let melodyCtx = null;
     let melodyTimer = null;
     let melodyPaused = false;
