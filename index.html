@@ -24,7 +24,16 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    body, button {
       user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     html, body {
@@ -72,16 +81,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 35;
+      z-index: 45;
       pointer-events: none;
     }
 
     .pill-btn {
       pointer-events: auto;
-      background: rgba(36, 28, 33, 0.9);
+      background: rgba(36, 28, 33, 0.92);
       border: 1.5px solid rgba(244, 194, 208, 0.45);
       color: var(--pink-soft);
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -112,7 +121,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      z-index: 10;
+      z-index: 20;
     }
 
     .screen {
@@ -145,7 +154,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 35;
+      z-index: 45;
       max-width: 400px;
       margin: 0 auto;
     }
@@ -279,6 +288,10 @@
       margin: 0 auto;
     }
 
+    .key-spacer {
+      pointer-events: none;
+    }
+
     .key-btn {
       aspect-ratio: 1 / 0.86;
       border-radius: 18px;
@@ -294,6 +307,10 @@
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
+    .key-btn:hover {
+      border-color: var(--pink-pastel);
+    }
+
     .key-btn:active {
       transform: scale(0.92);
       background: var(--pink-pastel);
@@ -301,8 +318,8 @@
     }
 
     .key-btn.action {
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 16px;
+      color: var(--pink-pastel);
     }
 
     /* ================= SCREEN 2: GIFT BOX ================= */
@@ -535,22 +552,6 @@
       object-fit: cover;
     }
 
-    .polaroid-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #8f4e63;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px;
-    }
-
-    .polaroid-placeholder span {
-      font-size: 22px;
-      margin-bottom: 2px;
-    }
-
     .polaroid-caption {
       font-size: 11px;
       font-weight: 700;
@@ -781,21 +782,27 @@
       line-height: 1.5;
     }
 
-    /* Modals */
+    /* Modals (visibility-based so YouTube audio keeps playing when closed) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(12, 8, 10, 0.82);
       backdrop-filter: blur(6px);
       z-index: 60;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .modal-backdrop.open {
-      display: flex;
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .modal-box {
@@ -828,18 +835,18 @@
       font-size: 17px;
       font-weight: 700;
       color: var(--pink-pastel);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .modal-desc {
       font-size: 12px;
       color: var(--text-muted);
-      line-height: 1.45;
-      margin-bottom: 12px;
+      line-height: 1.4;
+      margin-bottom: 10px;
     }
 
     .music-section {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: left;
     }
 
@@ -848,19 +855,24 @@
       font-weight: 700;
       color: var(--pink-soft);
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .full-btn {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       border: 1.5px solid rgba(244, 194, 208, 0.45);
       background: var(--bg-card-soft);
       color: var(--pink-soft);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .full-btn.accent {
+      background: rgba(244, 194, 208, 0.16);
+      border-color: var(--pink-pastel);
     }
 
     .yt-row {
@@ -873,7 +885,7 @@
       background: #181316;
       border: 1.5px solid rgba(244, 194, 208, 0.4);
       border-radius: 12px;
-      padding: 9px 11px;
+      padding: 8px 11px;
       color: #fff;
       font-size: 12px;
       outline: none;
@@ -888,6 +900,20 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    #ytPlayerBox {
+      width: 100%;
+      height: 125px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+      background: #120d10;
+      display: none;
+    }
+
+    #ytPlayerBox.active {
+      display: block;
     }
 
     .status-box {
@@ -929,17 +955,6 @@
       pointer-events: none;
       z-index: 30;
     }
-
-    /* Hidden YT container */
-    #ytHiddenWrap {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0.01;
-      pointer-events: none;
-      bottom: 0;
-      left: 0;
-    }
   </style>
 </head>
 <body>
@@ -953,8 +968,8 @@
 
   <!-- Top Controls -->
   <div class="top-bar">
-    <button id="logoutBtn" class="pill-btn hidden" onclick="logoutCard()">Log Out 🔒</button>
-    <button id="musicBtn" class="pill-btn" onclick="openMusicModal()">🎵 Music</button>
+    <button id="logoutBtn" type="button" class="pill-btn hidden" onclick="logoutCard()">Log Out 🔒</button>
+    <button id="musicBtn" type="button" class="pill-btn" onclick="openMusicModal()">🎵 Music</button>
   </div>
 
   <!-- Main Single-Screen Viewport -->
@@ -977,18 +992,18 @@
         </div>
 
         <div class="keypad">
-          <button class="key-btn" onclick="pressDigit('1')">1</button>
-          <button class="key-btn" onclick="pressDigit('2')">2</button>
-          <button class="key-btn" onclick="pressDigit('3')">3</button>
-          <button class="key-btn" onclick="pressDigit('4')">4</button>
-          <button class="key-btn" onclick="pressDigit('5')">5</button>
-          <button class="key-btn" onclick="pressDigit('6')">6</button>
-          <button class="key-btn" onclick="pressDigit('7')">7</button>
-          <button class="key-btn" onclick="pressDigit('8')">8</button>
-          <button class="key-btn" onclick="pressDigit('9')">9</button>
-          <button class="key-btn action" onclick="clearDigits()">Clear</button>
-          <button class="key-btn" onclick="pressDigit('0')">0</button>
-          <button class="key-btn action" onclick="backspaceDigit()">⌫</button>
+          <button class="key-btn" type="button" onclick="pressDigit('1')">1</button>
+          <button class="key-btn" type="button" onclick="pressDigit('2')">2</button>
+          <button class="key-btn" type="button" onclick="pressDigit('3')">3</button>
+          <button class="key-btn" type="button" onclick="pressDigit('4')">4</button>
+          <button class="key-btn" type="button" onclick="pressDigit('5')">5</button>
+          <button class="key-btn" type="button" onclick="pressDigit('6')">6</button>
+          <button class="key-btn" type="button" onclick="pressDigit('7')">7</button>
+          <button class="key-btn" type="button" onclick="pressDigit('8')">8</button>
+          <button class="key-btn" type="button" onclick="pressDigit('9')">9</button>
+          <div class="key-spacer" aria-hidden="true"></div>
+          <button class="key-btn" type="button" onclick="pressDigit('0')">0</button>
+          <button class="key-btn action" type="button" onclick="backspaceDigit()">⌫</button>
         </div>
       </div>
     </section>
@@ -1044,8 +1059,8 @@
       </div>
 
       <div class="blow-controls">
-        <button id="micBlowBtn" class="blow-btn" onclick="enableMicBlow()">🎤 Aktifkan Mikrofon untuk Tiup</button>
-        <button id="holdBlowBtn" class="blow-btn hold"
+        <button id="micBlowBtn" type="button" class="blow-btn" onclick="enableMicBlow()">🎤 Aktifkan Mikrofon untuk Tiup</button>
+        <button id="holdBlowBtn" type="button" class="blow-btn hold"
           onmousedown="startHoldBlow()" onmouseup="stopHoldBlow()" onmouseleave="stopHoldBlow()"
           ontouchstart="startHoldBlow(event)" ontouchend="stopHoldBlow()">
           <div class="hold-progress" id="holdProgress"></div>
@@ -1068,42 +1083,48 @@
 
   <!-- Bottom Navigation -->
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button id="prevBtn" class="nav-btn" onclick="changeStep(-1)">◀ Back</button>
+    <button id="prevBtn" type="button" class="nav-btn" onclick="changeStep(-1)">◀ Back</button>
     <div class="step-dots" id="stepDots">
       <span class="step-dot active"></span>
       <span class="step-dot"></span>
       <span class="step-dot"></span>
       <span class="step-dot"></span>
     </div>
-    <button id="nextBtn" class="nav-btn primary" onclick="changeStep(1)">Next ▶</button>
+    <button id="nextBtn" type="button" class="nav-btn primary" onclick="changeStep(1)">Next ▶</button>
   </nav>
 
   <!-- MODAL: BACKGROUND MUSIC -->
   <div id="musicModal" class="modal-backdrop">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeMusicModal()">✕</button>
+      <button type="button" class="modal-close" onclick="closeMusicModal()">✕</button>
       <h3 class="modal-title">🎵 Background Music</h3>
-      <p class="modal-desc">Pilih lagu dari perangkat atau tempel link YouTube. Lagu akan terus berjalan mulus di semua halaman.</p>
+      <p class="modal-desc">Putar melodi romantis bawaan, unggah lagu dari perangkat, atau tempel link YouTube.</p>
 
       <div class="music-section">
-        <label class="music-label">1. Upload Audio File (.mp3, .m4a, .wav, .ogg)</label>
-        <button class="full-btn" onclick="document.getElementById('audioFileInput').click()">📁 Choose Audio File from Device</button>
+        <label class="music-label">1. Melodi Romantis Bawaan (Langsung Bunyi)</label>
+        <button type="button" class="full-btn accent" onclick="startBuiltInMelody()">🎹 Play Built-in Romantic Music Box</button>
+      </div>
+
+      <div class="music-section">
+        <label class="music-label">2. Upload Audio File (.mp3, .m4a, .wav, .ogg)</label>
+        <button type="button" class="full-btn" onclick="document.getElementById('audioFileInput').click()">📁 Choose Audio File from Device</button>
         <input type="file" id="audioFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="display:none" onchange="handleAudioUpload(event)" />
       </div>
 
       <div class="music-section">
-        <label class="music-label">2. Or Paste YouTube Link (Works on Vercel)</label>
+        <label class="music-label">3. Or Paste YouTube Link</label>
         <div class="yt-row">
           <input type="text" id="ytUrlInput" class="text-input" placeholder="https://youtu.be/..." />
-          <button class="apply-btn" onclick="applyYoutubeUrl()">Apply</button>
+          <button type="button" class="apply-btn" onclick="applyYoutubeUrl()">Apply</button>
         </div>
+        <div id="ytPlayerBox"><div id="ytPlayer"></div></div>
       </div>
 
       <div id="musicStatusBox" class="status-box">Belum ada musik yang diputar.</div>
 
       <div style="display:flex; gap:8px;">
-        <button id="playPauseAudioBtn" class="full-btn" onclick="togglePlayPause()">⏯ Play / Pause</button>
-        <button class="full-btn" onclick="stopAndRemoveAudio()">🔇 Stop & Remove</button>
+        <button id="playPauseAudioBtn" type="button" class="full-btn" onclick="togglePlayPause()">⏯ Play / Pause</button>
+        <button type="button" class="full-btn" onclick="stopAndRemoveAudio()">🔇 Stop & Remove</button>
       </div>
     </div>
   </div>
@@ -1111,22 +1132,20 @@
   <!-- MODAL: POLAROID GREETING POP-UP -->
   <div id="polaroidModal" class="modal-backdrop">
     <div class="modal-box">
-      <button class="modal-close" onclick="closePolaroidModal()">✕</button>
+      <button type="button" class="modal-close" onclick="closePolaroidModal()">✕</button>
       <h3 class="modal-title" id="modalPolaroidTitle">Memory #1</h3>
       <img id="modalPolaroidImg" class="popup-polaroid-img" alt="Memory" />
       <div class="love-letter-text" id="modalPolaroidLetter"></div>
     </div>
   </div>
 
-  <!-- Hidden Local Audio & YouTube Container -->
   <audio id="localAudioPlayer" loop playsinline></audio>
-  <div id="ytHiddenWrap"><div id="ytPlayer"></div></div>
 
   <script>
     /* ================= STATE & SESSION PERSISTENCE ================= */
     const PASSCODE = "060606";
     let enteredCode = "";
-    let currentScreen = 1; // 1 = Lock, 2..5 = Unlocked pages
+    let currentScreen = 1;
     let giftOpened = false;
     let candlesBlown = false;
 
@@ -1164,7 +1183,6 @@
         polaroidsData = JSON.parse(JSON.stringify(DEFAULT_POLAROIDS));
       }
 
-      // Restore screen state across reload (e.g., if Safari reloads on mic permission)
       try {
         const isUnlocked = sessionStorage.getItem("billy_unlocked") === "true";
         const savedScreen = parseInt(sessionStorage.getItem("billy_screen") || "1", 10);
@@ -1177,12 +1195,10 @@
     function savePolaroids() {
       try {
         localStorage.setItem("billy_polaroids_v1", JSON.stringify(polaroidsData));
-      } catch (e) {
-        console.warn("Storage penuh, foto disimpan sementara di sesi ini.");
-      }
+      } catch (e) {}
     }
 
-    /* ================= PASSCODE LOGIC ================= */
+    /* ================= PASSCODE LOGIC (CLICK + KEYBOARD) ================= */
     function updateHeartDots() {
       const dots = document.querySelectorAll("#heartDots .heart-dot");
       dots.forEach((dot, idx) => {
@@ -1203,6 +1219,9 @@
             } catch (e) {}
             enteredCode = "";
             updateHeartDots();
+            if (activeAudioMode === "none") {
+              startBuiltInMelody(true);
+            }
             goToScreen(2);
           }, 220);
         } else {
@@ -1223,10 +1242,15 @@
       updateHeartDots();
     }
 
-    function clearDigits() {
-      enteredCode = "";
-      updateHeartDots();
-    }
+    document.addEventListener("keydown", function (e) {
+      if (currentScreen !== 1) return;
+      if (document.getElementById("musicModal").classList.contains("open")) return;
+      if (e.key >= "0" && e.key <= "9") {
+        pressDigit(e.key);
+      } else if (e.key === "Backspace" || e.key === "Delete") {
+        backspaceDigit();
+      }
+    });
 
     function logoutCard() {
       try {
@@ -1264,7 +1288,6 @@
         }
       }
 
-      // Update bottom buttons & dots (screens 2..5 map to dots 0..3)
       document.getElementById("prevBtn").disabled = (num <= 2);
       document.getElementById("nextBtn").disabled = (num >= 5);
 
@@ -1326,8 +1349,8 @@
           </div>
           <div class="polaroid-caption" onclick="openPolaroidPopup(${idx})">${escapeHtml(item.caption)}</div>
           <div class="polaroid-actions">
-            <button class="mini-btn" onclick="triggerPhotoUpload(${idx})">📷 Photo</button>
-            <button class="mini-btn" onclick="editPolaroidCaption(${idx})">✏️ Caption</button>
+            <button type="button" class="mini-btn" onclick="triggerPhotoUpload(${idx})">📷 Photo</button>
+            <button type="button" class="mini-btn" onclick="editPolaroidCaption(${idx})">✏️ Caption</button>
           </div>
         `;
         grid.appendChild(card);
@@ -1336,10 +1359,10 @@
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function triggerPhotoUpload(idx) {
@@ -1357,7 +1380,6 @@
       reader.onload = function (ev) {
         const img = new Image();
         img.onload = function () {
-          // Compress image so all 4 fit cleanly in localStorage
           const canvas = document.createElement("canvas");
           const maxDim = 480;
           let w = img.width;
@@ -1406,7 +1428,7 @@
 
     /* ================= 3-TIER CAKE & BLOW CANDLES ================= */
     let micStream = null;
-    let audioCtx = null;
+    let micAudioCtx = null;
     let micAnimId = null;
     let holdTimer = null;
     let holdPercent = 0;
@@ -1425,7 +1447,6 @@
       if (candlesBlown) return;
       const statusEl = document.getElementById("micStatus");
 
-      // Save current screen before permission dialog in case mobile webview reloads
       try {
         sessionStorage.setItem("billy_unlocked", "true");
         sessionStorage.setItem("billy_screen", "4");
@@ -1439,14 +1460,14 @@
       try {
         statusEl.textContent = "Meminta izin mikrofon...";
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const source = audioCtx.createMediaStreamSource(micStream);
-        const analyser = audioCtx.createAnalyser();
+        micAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = micAudioCtx.createMediaStreamSource(micStream);
+        const analyser = micAudioCtx.createAnalyser();
         analyser.fftSize = 256;
         source.connect(analyser);
 
         const dataArray = new Uint8Array(analyser.frequencyBinCount);
-        statusEl.textContent = "🎤 Mikrofon aktif! Tiup layar HP kamu sekarang...";
+        statusEl.textContent = "🎤 Mikrofon aktif! Tiup layar HP/laptop kamu sekarang...";
 
         function detectBlow() {
           if (candlesBlown) return;
@@ -1473,8 +1494,8 @@
         micStream.getTracks().forEach(t => t.stop());
         micStream = null;
       }
-      if (audioCtx && audioCtx.state !== "closed") {
-        audioCtx.close().catch(() => {});
+      if (micAudioCtx && micAudioCtx.state !== "closed") {
+        micAudioCtx.close().catch(() => {});
       }
     }
 
@@ -1500,12 +1521,79 @@
       }
     }
 
-    /* ================= MUSIC CONTROLLER (LOCAL + YOUTUBE WITHOUT COLLISION) ================= */
+    /* ================= MUSIC CONTROLLER (BUILT-IN + LOCAL + YOUTUBE) ================= */
     const localAudio = document.getElementById("localAudioPlayer");
-    let activeAudioMode = "none"; // "local" | "youtube" | "none"
+    let activeAudioMode = "none"; // "melody" | "local" | "youtube" | "none"
     let ytPlayer = null;
     let ytReady = false;
     let pendingYtId = null;
+
+    // Built-in gentle music-box loop using Web Audio API
+    let melodyCtx = null;
+    let melodyTimer = null;
+    let melodyPaused = false;
+    const MELODY_NOTES = [
+      523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33,
+      659.25, 783.99, 880.00, 783.99, 659.25, 523.25, 587.33, 493.88
+    ];
+    let melodyStep = 0;
+
+    function startBuiltInMelody(silentStatus = false) {
+      stopYoutubeOnly();
+      stopLocalOnly();
+      stopMelodyOnly();
+
+      activeAudioMode = "melody";
+      melodyPaused = false;
+      melodyStep = 0;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        updateMusicStatus("Browser tidak mendukung audio bawaan. Silakan unggah file MP3.");
+        return;
+      }
+      melodyCtx = new AudioContextClass();
+      if (melodyCtx.state === "suspended") {
+        melodyCtx.resume().catch(() => {});
+      }
+
+      function playNextNote() {
+        if (activeAudioMode !== "melody" || melodyPaused || !melodyCtx) return;
+        const now = melodyCtx.currentTime;
+        const osc = melodyCtx.createOscillator();
+        const gain = melodyCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(MELODY_NOTES[melodyStep % MELODY_NOTES.length], now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+
+        osc.connect(gain);
+        gain.connect(melodyCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.68);
+        melodyStep++;
+      }
+
+      playNextNote();
+      melodyTimer = setInterval(playNextNote, 520);
+      if (!silentStatus) {
+        updateMusicStatus("🎹 Memutar melodi romantis bawaan...");
+      } else {
+        updateMusicStatus("🎹 Melodi romantis bawaan aktif (bisa diganti lagu sendiri di atas).");
+      }
+    }
+
+    function stopMelodyOnly() {
+      clearInterval(melodyTimer);
+      melodyTimer = null;
+      melodyPaused = false;
+      if (melodyCtx && melodyCtx.state !== "closed") {
+        melodyCtx.close().catch(() => {});
+      }
+      melodyCtx = null;
+    }
 
     function openMusicModal() {
       document.getElementById("musicModal").classList.add("open");
@@ -1520,6 +1608,7 @@
     }
 
     function stopYoutubeOnly() {
+      document.getElementById("ytPlayerBox").classList.remove("active");
       if (ytPlayer && ytReady && typeof ytPlayer.stopVideo === "function") {
         try { ytPlayer.stopVideo(); } catch (e) {}
       }
@@ -1534,6 +1623,7 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
+      stopMelodyOnly();
       stopYoutubeOnly();
       activeAudioMode = "local";
 
@@ -1565,8 +1655,8 @@
 
     window.onYouTubeIframeAPIReady = function () {
       ytPlayer = new YT.Player("ytPlayer", {
-        height: "1",
-        width: "1",
+        height: "125",
+        width: "100%",
         videoId: pendingYtId || "",
         playerVars: {
           autoplay: 1,
@@ -1581,10 +1671,11 @@
               e.target.loadPlaylist([pendingYtId]);
               e.target.setLoop(true);
               e.target.playVideo();
+              updateMusicStatus("▶️ Memutar YouTube (tekan tombol Play di video jika browser menahan autoplay).");
             }
           },
           onError: function () {
-            updateMusicStatus("⚠️ Video YouTube dibatasi pemilik/sandbox. Coba upload file MP3/M4A di atas agar 100% lancar!");
+            updateMusicStatus("⚠️ Video YouTube ini tidak mengizinkan embed. Gunakan melodi bawaan atau upload file MP3/M4A.");
           }
         }
       });
@@ -1598,22 +1689,30 @@
         return;
       }
 
+      stopMelodyOnly();
       stopLocalOnly();
       activeAudioMode = "youtube";
       pendingYtId = videoId;
-      updateMusicStatus("⏳ Memuat audio YouTube...");
+      document.getElementById("ytPlayerBox").classList.add("active");
+      updateMusicStatus("⏳ Memuat pemutar YouTube...");
 
       loadYouTubeApiIfNeeded();
       if (ytReady && ytPlayer && typeof ytPlayer.loadPlaylist === "function") {
         ytPlayer.loadPlaylist([videoId]);
         ytPlayer.setLoop(true);
         ytPlayer.playVideo();
-        updateMusicStatus("▶️ Memutar YouTube (ID: " + videoId + ")");
+        updateMusicStatus("▶️ Memutar YouTube (tekan Play di kotak video di atas jika belum berbunyi).");
       }
     }
 
     function togglePlayPause() {
-      if (activeAudioMode === "local") {
+      if (activeAudioMode === "melody") {
+        melodyPaused = !melodyPaused;
+        if (!melodyPaused && melodyCtx && melodyCtx.state === "suspended") {
+          melodyCtx.resume();
+        }
+        updateMusicStatus(melodyPaused ? "⏸ Melodi bawaan dijeda." : "🎹 Melanjutkan melodi bawaan...");
+      } else if (activeAudioMode === "local") {
         if (localAudio.paused) {
           localAudio.play();
           updateMusicStatus("🎶 Melanjutkan musik lokal...");
@@ -1631,11 +1730,12 @@
           updateMusicStatus("▶️ Melanjutkan YouTube...");
         }
       } else {
-        updateMusicStatus("Pilih file audio atau tempel link YouTube dulu ya.");
+        startBuiltInMelody();
       }
     }
 
     function stopAndRemoveAudio() {
+      stopMelodyOnly();
       stopLocalOnly();
       localAudio.removeAttribute("src");
       stopYoutubeOnly();
@@ -1746,7 +1846,6 @@
       fxAnimId = requestAnimationFrame(tick);
     }
 
-    // Initialize on load
     loadSavedState();
   </script>
 </body>
